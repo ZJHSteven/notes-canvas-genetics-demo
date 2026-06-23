@@ -213,12 +213,19 @@ function extractListItemParagraphs(listItemNode) {
     }
 
     if (child.type === 'list') {
-      for (const nestedItem of child.children ?? []) {
+      child.children?.forEach((nestedItem, nestedIndex) => {
         const nestedParagraphs = extractListItemParagraphs(nestedItem)
         for (const paragraph of nestedParagraphs) {
-          paragraphs.push(paragraph)
+          paragraphs.push([
+            {
+              type: 'text',
+              text: child.ordered ? `${(child.start ?? 1) + nestedIndex}. ` : '• ',
+              marks: { strong: true },
+            },
+            ...paragraph,
+          ])
         }
-      }
+      })
       continue
     }
 
@@ -405,6 +412,10 @@ async function main() {
 
   for (const courseName of courseNames) {
     const courseData = await buildCourseData(courseName)
+    if (courseData.noteCount === 0) {
+      continue
+    }
+
     courses.push(courseData)
   }
 
