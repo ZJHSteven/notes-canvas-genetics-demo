@@ -20,7 +20,7 @@ function HomePage({ catalog }: { catalog: CatalogData }) {
   return (
     <main className="page-shell">
       <section className="hero-panel">
-        <h1>张家贺的笔记小站</h1>
+        <h1>张家赫的笔记小站</h1>
       </section>
 
       <section className="course-grid-section">
@@ -57,7 +57,6 @@ function CoursePage({ catalog }: { catalog: CatalogData }) {
         <div>
           <p className="eyebrow">课程页</p>
           <h1>{course.title}</h1>
-          <p>当前仅展示 `Notes` 目录中符合公开规则的课堂笔记。</p>
         </div>
         <Link to="/" className="text-link">
           返回课程导航
@@ -67,7 +66,7 @@ function CoursePage({ catalog }: { catalog: CatalogData }) {
       <section className="note-list-section">
         <div className="section-heading">
           <h2>课次列表</h2>
-          <p>点击任意一课，进入 Canvas 阅读器。</p>
+          <p>点击任意一课，进入阅读器。</p>
         </div>
 
         <div className="note-list">
@@ -80,7 +79,6 @@ function CoursePage({ catalog }: { catalog: CatalogData }) {
               <span className="note-order">{String(index + 1).padStart(2, '0')}</span>
               <div>
                 <h3>{note.title}</h3>
-                <p>{note.blockCount} 个结构块</p>
               </div>
             </Link>
           ))}
