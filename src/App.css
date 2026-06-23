@@ -11,7 +11,6 @@
 .hero-panel,
 .course-card,
 .note-list-card,
-.note-meta-card,
 .loading-panel,
 .error-panel {
   border: 1px solid rgba(87, 66, 40, 0.14);
@@ -111,8 +110,7 @@
 }
 
 .course-card-label,
-.note-order,
-.note-meta-label {
+.note-order {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -126,8 +124,7 @@
 }
 
 .course-card h3,
-.note-list-card h3,
-.note-meta-card h2 {
+.note-list-card h3 {
   margin: 16px 0 8px;
   color: #211912;
 }
@@ -168,8 +165,7 @@
 }
 
 .loading-panel,
-.error-panel,
-.note-meta-card {
+.error-panel {
   border-radius: 24px;
   padding: 20px 22px;
 }
@@ -181,30 +177,6 @@
 .note-viewer {
   display: grid;
   gap: 20px;
-}
-
-.note-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  margin: 18px 0 0;
-}
-
-.note-meta-grid div {
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.note-meta-grid dt {
-  font-size: 0.82rem;
-  color: #7f6f5f;
-}
-
-.note-meta-grid dd {
-  margin: 8px 0 0;
-  color: #251c14;
-  font-weight: 700;
 }
 
 .note-page-stack {
@@ -245,7 +217,6 @@
   .hero-panel,
   .course-card,
   .note-list-card,
-  .note-meta-card,
   .loading-panel,
   .error-panel {
     border-radius: 20px;

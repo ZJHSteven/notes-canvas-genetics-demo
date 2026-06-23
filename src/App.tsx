@@ -20,18 +20,12 @@ function HomePage({ catalog }: { catalog: CatalogData }) {
   return (
     <main className="page-shell">
       <section className="hero-panel">
-        <p className="eyebrow">Canvas Notes Demo</p>
-        <h1>编译期预处理的课程笔记演示站</h1>
-        <p className="hero-copy">
-          当前样例只接入 <strong>遗传学</strong> 一门课。Markdown 在构建阶段转换为结构化 JSON，
-          前端只负责课程导航、按需拉取单篇笔记，以及用 Canvas 分页渲染正文。
-        </p>
+        <h1>张家贺的笔记小站</h1>
       </section>
 
       <section className="course-grid-section">
         <div className="section-heading">
-          <h2>课程导航</h2>
-          <p>点击进入课程，再选择具体课次。</p>
+          <h2>笔记导航</h2>
         </div>
 
         <div className="course-grid">
@@ -164,7 +158,6 @@ function NotePage({
         <div>
           <p className="eyebrow">笔记阅读页</p>
           <h1>{course.title}</h1>
-          <p>当前只按需加载这一篇笔记，并以 Canvas 分页方式显示。</p>
         </div>
         <div className="header-actions">
           <Link to="/" className="text-link">

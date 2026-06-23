@@ -79,27 +79,6 @@ export function CanvasNoteViewer({ note }: { note: NoteDocument }) {
 
   return (
     <div className="note-viewer" ref={hostRef}>
-      <div className="note-meta-card">
-        <div>
-          <p className="note-meta-label">当前笔记</p>
-          <h2>{note.title}</h2>
-        </div>
-        <dl className="note-meta-grid">
-          <div>
-            <dt>来源文件</dt>
-            <dd>{note.sourceFileName}</dd>
-          </div>
-          <div>
-            <dt>块数量</dt>
-            <dd>{note.blockCount}</dd>
-          </div>
-          <div>
-            <dt>分页结果</dt>
-            <dd>{pages.length} 页</dd>
-          </div>
-        </dl>
-      </div>
-
       <div className="note-page-stack">
         {pages.map((page) => (
           <LazyCanvasPage key={page.index} page={page} />
