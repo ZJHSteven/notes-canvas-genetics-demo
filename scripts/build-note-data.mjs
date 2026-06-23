@@ -85,11 +85,28 @@ async function readNoteFiles(courseName) {
 }
 
 /**
- * 生成一个稳定但仍可读的笔记标题。
- * 当前直接去掉扩展名即可，因为样例文件名本身已经是“课次-标题”格式。
+ * 生成一个稳定的笔记 ID。
+ * ID 要能和生成出来的 JSON 文件名、URL 参数长期对应，所以这里只去掉 `.md` 扩展名，
+ * 不额外删除课程序号，避免不同笔记标题相近时互相撞名。
  */
-function getNoteTitleFromFilename(fileName) {
+function getNoteIdFromFilename(fileName) {
   return fileName.replace(/\.md$/iu, '')
+}
+
+/**
+ * 从文件名生成面向读者展示的课次标题。
+ *
+ * 为什么不用 Markdown 正文里的一级标题：
+ * - 很多课堂笔记正文 H1 是“医学基础”“课堂笔记”这类通用标题，放到课程列表里没有辨识度。
+ * - Notes 文件名才是人工整理过的课次标题，例如 `1-消化病理：食管、胃...md`。
+ *
+ * 清洗规则：
+ * - 先去掉 `.md` 扩展名。
+ * - 再去掉开头的数字序号和连接符，例如 `1-开课介绍` -> `开课介绍`。
+ * - `PBL1-Case...` 这种不是普通课程序号，保留原样，因为它本身就是标题信息。
+ */
+function getDisplayTitleFromFilename(fileName) {
+  return getNoteIdFromFilename(fileName).replace(/^\d+\s*[-_—–.、]\s*/u, '').trim()
 }
 
 /**
@@ -362,12 +379,8 @@ async function buildCourseData(courseName) {
     const markdown = await fs.readFile(sourcePath, 'utf8')
     const parsedTree = processor.parse(markdown)
     const blocks = convertMarkdownTree(parsedTree)
-    const noteId = getNoteTitleFromFilename(fileName)
-    const noteTitle =
-      blocks.find((block) => block.type === 'heading')?.inlines
-        ?.map((inline) => inline.text ?? '')
-        .join('')
-        .trim() || noteId
+    const noteId = getNoteIdFromFilename(fileName)
+    const noteTitle = getDisplayTitleFromFilename(fileName) || noteId
 
     const noteRecord = {
       id: noteId,
