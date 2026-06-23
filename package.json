@@ -1,11 +1,12 @@
 {
-  "name": "scaffold",
+  "name": "notes-canvas-genetics-demo",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build:data": "node ./scripts/build-note-data.mjs",
+    "dev": "npm run build:data && vite",
+    "build": "npm run build:data && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
