@@ -14,6 +14,13 @@ dist-ssr
 public/generated
 output/playwright
 
+# 站点当前只读取 data/*/Notes/*.md。
+# 课程副本里的录音、Anki、PBL 素材和空课程暂不进入这个演示仓库。
+data/*/Audio/
+data/*/Anki/
+data/*/PBL作业/
+data/综合素养课程4/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
