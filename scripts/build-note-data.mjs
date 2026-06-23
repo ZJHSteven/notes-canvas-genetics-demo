@@ -216,14 +216,7 @@ function extractListItemParagraphs(listItemNode) {
       for (const nestedItem of child.children ?? []) {
         const nestedParagraphs = extractListItemParagraphs(nestedItem)
         for (const paragraph of nestedParagraphs) {
-          paragraphs.push([
-            {
-              type: 'text',
-              text: '↳ ',
-              marks: { strong: true },
-            },
-            ...paragraph,
-          ])
+          paragraphs.push(paragraph)
         }
       }
       continue

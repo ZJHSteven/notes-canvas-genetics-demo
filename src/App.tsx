@@ -33,7 +33,7 @@ function HomePage({ catalog }: { catalog: CatalogData }) {
             <Link key={course.id} to={`/course/${encodeURIComponent(course.id)}`} className="course-card">
               <p className="course-card-label">课程</p>
               <h3>{course.title}</h3>
-              <p>{course.noteCount} 篇可公开笔记</p>
+              <p>{course.noteCount} 篇笔记</p>
             </Link>
           ))}
         </div>
