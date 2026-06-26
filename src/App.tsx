@@ -117,9 +117,6 @@ function NotePage({
       return
     }
 
-    setLoading(true)
-    setError(null)
-
     fetchNote(courseId, noteId)
       .then((loadedNote) => {
         if (disposed) {
