@@ -92,17 +92,20 @@ function NotePage({
   catalog,
   noteCache,
   onNoteLoaded,
+  courseId,
+  noteId,
 }: {
   catalog: CatalogData
   noteCache: Map<string, NoteDocument>
   onNoteLoaded: (cacheKey: string, note: NoteDocument) => void
+  courseId: string
+  noteId: string
 }) {
-  const params = useParams()
-  const courseId = decodeURIComponent(params.courseId ?? '')
-  const noteId = decodeURIComponent(params.noteId ?? '')
   const course = catalog.courses.find((item) => item.id === courseId)
   const cacheKey = `${courseId}::${noteId}`
   const cachedNote = noteCache.get(cacheKey)
+  // 这里用“初始化函数”读取缓存，保证组件首次挂载时就拿到正确初值，
+  // 避免先渲染空状态、再在 effect 里同步 setState 触发额外重渲染。
   const [note, setNote] = useState<NoteDocument | null>(cachedNote ?? null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(!cachedNote)
@@ -111,8 +114,6 @@ function NotePage({
     let disposed = false
 
     if (cachedNote) {
-      setNote(cachedNote)
-      setLoading(false)
       return
     }
 
@@ -174,6 +175,36 @@ function NotePage({
   )
 }
 
+function NotePageRoute({
+  catalog,
+  noteCache,
+  onNoteLoaded,
+}: {
+  catalog: CatalogData
+  noteCache: Map<string, NoteDocument>
+  onNoteLoaded: (cacheKey: string, note: NoteDocument) => void
+}) {
+  const params = useParams()
+  const courseId = decodeURIComponent(params.courseId ?? '')
+  const noteId = decodeURIComponent(params.noteId ?? '')
+
+  // 这里显式给页面组件传 key。
+  // 当路由从一篇笔记切到另一篇笔记时，React 会把旧实例卸载并重新挂载新实例，
+  // 从而自然重置 note / loading / error 这些“只属于当前笔记页面”的局部状态。
+  const routeCacheKey = `${courseId}::${noteId}`
+
+  return (
+    <NotePage
+      key={routeCacheKey}
+      catalog={catalog}
+      noteCache={noteCache}
+      onNoteLoaded={onNoteLoaded}
+      courseId={courseId}
+      noteId={noteId}
+    />
+  )
+}
+
 function AppRouter() {
   const [catalog, setCatalog] = useState<CatalogData | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -231,7 +262,11 @@ function AppRouter() {
       <Route
         path="/course/:courseId/note/:noteId"
         element={
-          <NotePage catalog={catalog} noteCache={noteCache} onNoteLoaded={onNoteLoaded} />
+          <NotePageRoute
+            catalog={catalog}
+            noteCache={noteCache}
+            onNoteLoaded={onNoteLoaded}
+          />
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
