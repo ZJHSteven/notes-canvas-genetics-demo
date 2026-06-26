@@ -13,6 +13,9 @@ dist-ssr
 *.local
 public/generated
 output/playwright
+output/preview.log
+output/preview.err
+output/preview-job-id.txt
 
 # 站点当前只读取 data/*/Notes/*.md。
 # 课程副本里的录音、Anki、PBL 素材和空课程暂不进入这个演示仓库。
