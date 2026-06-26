@@ -3,8 +3,8 @@
 ## 当前未完成计划
 - 重新发布一版已更新笔记的站点，并在确认无误后部署到 Cloudflare Pages。
   - 已完成：确认当前工作区只有 `data/*/Notes` 下的笔记内容发生变更，没有新的前端源码改动。
-  - 正在做：更新项目计划与状态文档，准备重新生成静态数据、执行构建与浏览器验收。
-  - 下一步：完成本地验证后重新部署到 `notes-canvas-genetics-demo.pages.dev`，再回查线上可用性。
+  - 已完成：重新生成静态数据并完成发布前验收，当前识别 10 门课程、81 篇笔记；`npm run build:data`、`npm run lint`、`npm run build` 与浏览器自动化检查均通过。
+  - 已完成：将当前版本重新部署到 `https://notes-canvas-genetics-demo.pages.dev/`，本轮 preview URL 为 `https://b2e942a4.notes-canvas-genetics-demo.pages.dev`，生产地址回查 `HTTP 200`。
 - 搭建一个独立的“Canvas 笔记站”演示项目，验证“编译期 Markdown 预处理 + 前端 Canvas 阅读器 + 懒加载”的最小闭环。
   - 已完成：在 `D:\Workspace\notes-canvas-genetics-demo` 建立独立 Git 仓库，不与原课程仓库混写。
   - 已完成：使用 React 静态项目作为前端壳，已打通课程入口、课次列表、单篇笔记阅读页三层路由。
