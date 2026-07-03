@@ -3,9 +3,10 @@
 ## 当前未完成计划
 - 重新发布一版已更新笔记的站点，并在确认无误后部署到 Cloudflare Pages。
   - 2026-07-03 新一轮输入：当前工作区新增 `消化系统/Notes` 下 4 篇笔记与 `遗传学/Notes` 下 1 篇笔记，暂无前端源码改动。
-  - 先重新生成静态数据并核对课程/笔记计数是否按预期增长。
-  - 继续执行 `npm run lint`、`npm run build` 和浏览器端可视化验收，确认首页、课程页与新增笔记页都能正常渲染。
-  - 验证通过后，把本轮数据更新提交到 Git，push 对应分支，并重新部署到 Cloudflare Pages。
+  - 已完成：重新生成静态数据并核对课程/笔记计数按预期增长到 `10` 门课程、`85` 篇笔记。
+  - 已完成：`npm run lint`、`npm run build` 和浏览器端可视化验收均通过，首页、课程页与新增笔记页都能正常渲染。
+  - 已完成：本轮数据更新已提交到本地 Git，并重新部署到 Cloudflare Pages，最新 preview URL 为 `https://7c718d57.notes-canvas-genetics-demo.pages.dev`，生产地址 `https://notes-canvas-genetics-demo.pages.dev/` 已回查到新数据版本。
+  - 当前遗留边界：仓库本地 `.git/config` 未配置任何 remote，因此本轮无法执行 `git push`；若后续需要推送到 GitHub，还需先补 remote 目标。
 - 搭建一个独立的“Canvas 笔记站”演示项目，验证“编译期 Markdown 预处理 + 前端 Canvas 阅读器 + 懒加载”的最小闭环。
   - 已完成：在 `D:\Workspace\notes-canvas-genetics-demo` 建立独立 Git 仓库，不与原课程仓库混写。
   - 已完成：使用 React 静态项目作为前端壳，已打通课程入口、课次列表、单篇笔记阅读页三层路由。
